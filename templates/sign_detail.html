@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="sign-detail">
+        <div class="sign-header">
+            <span class="sign-icon-large">{{ sign.icon }}</span>
+            <h1>{{ sign.name }}</h1>
+            <p class="sign-date">{{ sign.date }}</p>
+        </div>
+        
+        <div class="prediction-detail">
+            <h2>Предсказание на сегодня</h2>
+            <p class="prediction-full">{{ prediction }}</p>
+            
+            {% if not session.user %}
+            <div class="auth-prompt">
+                <p>Хотите получать персональные предсказания?</p>
+                <a href="{{ url_for('login') }}" class="btn-login">Авторизуйтесь</a>
+            </div>
+            {% endif %}
+        </div>
+        
+        <a href="{{ url_for('index') }}" class="btn-back">← К картам</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h1 class="page-title">Совместимость знаков</h1>
+    
+    {% if session.user %}
+    <div class="compatibility-form">
+        <select id="sign1" class="compatibility-select">
+            {% for sign in signs %}
+            <option value="{{ sign.name }}">{{ sign.icon }} {{ sign.name }}</option>
+            {% endfor %}
+        </select>
+        
+        <span class="heart">❤️</span>
+        
+        <select id="sign2" class="compatibility-select">
+            {% for sign in signs %}
+            <option value="{{ sign.name }}">{{ sign.icon }} {{ sign.name }}</option>
+            {% endfor %}
+        </select>
+        
+        <button class="btn-check" onclick="checkCompatibility()">Проверить совместимость</button>
+        
+        <div id="compatibility-result" class="compatibility-result"></div>
+    </div>
+    {% else %}
+    <div class="auth-message">
+        <p>Чтобы узнать совместимость знаков, необходимо авторизоваться</p>
+        <a href="{{ url_for('login') }}" class="btn-login">Войти</a>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+function checkCompatibility() {
+    const sign1 = document.getElementById('sign1').value;
+    const sign2 = document.getElementById('sign2').value;
+    const compatibility = Math.floor(Math.random() * 100) + 1;
+    
+    let message = '';
+    if (compatibility > 80) {
+        message = 'Отличная совместимость!';
+    } else if (compatibility > 50) {
+        message = 'Хорошая совместимость';
+    } else {
+        message = 'Средняя совместимость, но любовь все преодолеет';
+    }
+    
+    document.getElementById('compatibility-result').innerHTML = `
+        <h3>Совместимость ${sign1} и ${sign2}</h3>
+        <div class="compatibility-meter">
+            <div class="meter-fill" style="width: ${compatibility}%"></div>
+        </div>
+        <p>Совместимость: ${compatibility}%</p>
+        <p>${message}</p>
+    `;
+}
+</script>
+{% endblock %}

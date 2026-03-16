@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h1 class="page-title">Карты Судьбы</h1>
+    <p class="page-subtitle">Нажмите на карту, чтобы увидеть предсказание</p>
+    
+    <div class="cards-grid">
+        {% for sign in signs %}
+        <div class="card" onclick="this.classList.toggle('flipped')">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="zodiac-icon">{{ sign.icon }}</div>
+                    <h3>{{ sign.name }}</h3>
+                    <p class="zodiac-date">{{ sign.date[:6] }}...</p>
+                </div>
+                <div class="card-back">
+                    <div class="prediction-content">
+                        <h4>{{ sign.name }}</h4>
+                        <p class="prediction-text">Узнать</p>
+                        <a href="{{ url_for('sign_detail', sign_name=sign.name) }}" class="btn-prediction">→</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

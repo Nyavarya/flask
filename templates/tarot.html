@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h1 class="page-title">Карты Таро</h1>
+    
+    {% if session.user %}
+    <div class="tarot-reading">
+        <p>Задайте вопрос и вытяните карту</p>
+        <button class="btn-draw" onclick="drawCard()">Вытянуть карту</button>
+        
+        <div id="tarot-result" class="tarot-result hidden">
+            <div class="tarot-card-display">
+                <h3 id="card-name"></h3>
+                <p id="card-meaning"></p>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="auth-message">
+        <p>Чтобы получить предсказание на картах Таро, необходимо авторизоваться</p>
+        <a href="{{ url_for('login') }}" class="btn-login">Войти</a>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+function drawCard() {
+    const cards = [
+        { name: "Шут", meaning: "Новые начинания, спонтанность, свобода" },
+        { name: "Маг", meaning: "Сила воли, мастерство, концентрация" },
+        { name: "Верховная Жрица", meaning: "Интуиция, тайные знания, подсознание" },
+        { name: "Императрица", meaning: "Изобилие, творчество, материнство" },
+        { name: "Император", meaning: "Власть, структура, авторитет" },
+        { name: "Иерофант", meaning: "Традиции, духовность, обучение" },
+        { name: "Влюбленные", meaning: "Любовь, выбор, гармония" },
+        { name: "Колесница", meaning: "Победа, воля, контроль" }
+    ];
+    
+    const randomCard = cards[Math.floor(Math.random() * cards.length)];
+    
+    document.getElementById('card-name').textContent = randomCard.name;
+    document.getElementById('card-meaning').textContent = randomCard.meaning;
+    document.getElementById('tarot-result').classList.remove('hidden');
+}
+</script>
+{% endblock %}
